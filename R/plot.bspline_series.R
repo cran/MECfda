@@ -2,8 +2,10 @@
 #' @title Plot b-splines basis summation series.
 #'
 #' @param x A \code{\link{bspline_series}} object.
-#' @return No return value. Generate a scatter plot.
+#' @param y Ignored. Present for consistency with the generic \code{plot()} function.
+#' @param ... other parameters to be passed through to plotting functions.
 #'
+#' @importFrom utils modifyList
 #' @author Heyang Ji
 #' @export
 #' @examples
@@ -21,15 +23,31 @@
 
 setMethod("plot",
           signature(x="bspline_series"),
-          function(x){
+          function(x,...){
+
             t = x@bspline_basis@Boundary.knots[1] + diff(x@bspline_basis@Boundary.knots)*(0:1000/1000)
-            plot(x = t, y = bsplineSeries2fun(x,t),
-                 xlab = "Domain",
-                 ylab = "Series value",
-                 main = "B-splines Series")
+            y = bsplineSeries2fun(x,t)
+
+            defaults <- list(
+              x    = t,
+              y    = y,
+              xlab = "Domain",
+              ylab = "Series value",
+              main = "B-splines Series"
+            )
+            user_args <- list(...)
+
+            final_args <- utils::modifyList(defaults, user_args)
+
+            do.call(plot, final_args)
+
+            # plot(x = t, y = bsplineSeries2fun(x,t),
+            #      xlab = "Domain",
+            #      ylab = "Series value",
+            #      main = "B-splines Series",...)
           })
 # plot.bspline_series = function(x){
-#   t = x@bspline_basis@Boundary.knots[1] + x@bspline_basis@Boundary.knots[2]*(0:1000/1000)
+#   t = x@bspline_basis@Boundary.knots[1] + diff(x@bspline_basis@Boundary.knots)*(0:1000/1000)
 #   plot(x = t, y = bsplineSeries2fun(x,t),
 #        xlab = "x",
 #        ylab = "Series value",

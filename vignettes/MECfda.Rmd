@@ -453,7 +453,7 @@ $|T|$ represents the cardinal number of $T$.
 
 ```{r shili1, eval = FALSE}
 fcRegression(Y, FC, Z, formula.Z, family = gaussian(link = "identity"),
-             basis.type = c("Fourier", "Bspline"), basis.order = 6L, 
+             basis.type = c("Fourier", "Bspline", "FPC"), basis.order = 6L, 
              bs_degree = 3)
 ```
 
@@ -513,7 +513,8 @@ predict(object = res, newData.FC = MECfda.data.sim.1.0$FC,
 ## fcQR
 
 ```{r shili2, eval = FALSE}
-fcQR(Y, FC, Z, formula.Z, tau = 0.5, basis.type = c("Fourier", "Bspline"),
+fcQR(Y, FC, Z, formula.Z, tau = 0.5, 
+     basis.type = c("Fourier", "Bspline", "FPC"),
      basis.order = 6L, bs_degree = 3)
 ```
 

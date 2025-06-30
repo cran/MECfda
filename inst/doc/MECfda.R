@@ -55,7 +55,7 @@ BE.bs = bspline_basis_expansion(fv,5L,3L)
 
 ## ----shili1, eval = FALSE-----------------------------------------------------
 # fcRegression(Y, FC, Z, formula.Z, family = gaussian(link = "identity"),
-#              basis.type = c("Fourier", "Bspline"), basis.order = 6L,
+#              basis.type = c("Fourier", "Bspline", "FPC"), basis.order = 6L,
 #              bs_degree = 3)
 
 ## ----fcglmm-------------------------------------------------------------------
@@ -74,7 +74,8 @@ predict(object = res, newData.FC = MECfda.data.sim.1.0$FC,
         newData.Z = MECfda.data.sim.1.0$Z)
 
 ## ----shili2, eval = FALSE-----------------------------------------------------
-# fcQR(Y, FC, Z, formula.Z, tau = 0.5, basis.type = c("Fourier", "Bspline"),
+# fcQR(Y, FC, Z, formula.Z, tau = 0.5,
+#      basis.type = c("Fourier", "Bspline", "FPC"),
 #      basis.order = 6L, bs_degree = 3)
 
 ## ----fcqr---------------------------------------------------------------------

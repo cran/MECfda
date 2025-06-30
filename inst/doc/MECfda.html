@@ -887,7 +887,7 @@ of measurement time points for <span class="math inline">\(X_i(t)\)</span> and <
 <div id="fcregression" class="section level2">
 <h2>fcRegression</h2>
 <div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">fcRegression</span>(Y, FC, Z, formula.Z, <span class="at">family =</span> <span class="fu">gaussian</span>(<span class="at">link =</span> <span class="st">&quot;identity&quot;</span>),</span>
-<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>             <span class="at">basis.type =</span> <span class="fu">c</span>(<span class="st">&quot;Fourier&quot;</span>, <span class="st">&quot;Bspline&quot;</span>), <span class="at">basis.order =</span> <span class="dv">6</span><span class="dt">L</span>, </span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>             <span class="at">basis.type =</span> <span class="fu">c</span>(<span class="st">&quot;Fourier&quot;</span>, <span class="st">&quot;Bspline&quot;</span>, <span class="st">&quot;FPC&quot;</span>), <span class="at">basis.order =</span> <span class="dv">6</span><span class="dt">L</span>, </span>
 <span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>             <span class="at">bs_degree =</span> <span class="dv">3</span>)</span></code></pre></div>
 <p>The <strong>MECfda</strong> package provides a function,
 <code>fcRegression</code>, for fitting generalized linear mixed-effect
@@ -994,8 +994,9 @@ coefficient parameters <span class="math inline">\(\beta_l(t)\)</span>.</p>
 </div>
 <div id="fcqr" class="section level2">
 <h2>fcQR</h2>
-<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">fcQR</span>(Y, FC, Z, formula.Z, <span class="at">tau =</span> <span class="fl">0.5</span>, <span class="at">basis.type =</span> <span class="fu">c</span>(<span class="st">&quot;Fourier&quot;</span>, <span class="st">&quot;Bspline&quot;</span>),</span>
-<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>     <span class="at">basis.order =</span> <span class="dv">6</span><span class="dt">L</span>, <span class="at">bs_degree =</span> <span class="dv">3</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" tabindex="-1"></a><span class="fu">fcQR</span>(Y, FC, Z, formula.Z, <span class="at">tau =</span> <span class="fl">0.5</span>, </span>
+<span id="cb13-2"><a href="#cb13-2" tabindex="-1"></a>     <span class="at">basis.type =</span> <span class="fu">c</span>(<span class="st">&quot;Fourier&quot;</span>, <span class="st">&quot;Bspline&quot;</span>, <span class="st">&quot;FPC&quot;</span>),</span>
+<span id="cb13-3"><a href="#cb13-3" tabindex="-1"></a>     <span class="at">basis.order =</span> <span class="dv">6</span><span class="dt">L</span>, <span class="at">bs_degree =</span> <span class="dv">3</span>)</span></code></pre></div>
 <p>The <strong>MECfda</strong> package provides a function,
 <code>fcRegression</code>, for fitting quantile linear regression models
 by discretizing function-valued covariates using basis expansion. The

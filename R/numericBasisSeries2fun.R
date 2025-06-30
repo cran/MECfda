@@ -55,6 +55,10 @@ setMethod("numericBasisSeries2fun",
                 y = num_fun,
                 xi = x[which1],
                 method = 'cubic')
+              # {
+              #   f_interp <- splinefun(x = t_points, y = num_fun, method = "monoH.FC")
+              #   ret[which1] <- f_interp(x[which1])
+              # }
             }
             ## use the two points on the edge for extrapolation
             if(length(which2>0)){

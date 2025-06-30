@@ -69,18 +69,19 @@ ME.fcQR_CLS=function(data.Y, data.W, data.Z, tau = 0.5,
     data.Z = NULL
   }
   if(!is.null(data.Z)){
-    Z = as.data.frame(data.Z)
-    if(is.null(colnames(Z))) colnames(Z) = paste('Z',1:ncol(Z),sep = '_')
+    data.Z = as.data.frame(data.Z)
+    if(is.null(colnames(data.Z))) colnames(data.Z) = paste('Z',1:ncol(Z),sep = '_')
     if(any(
       length(Y) != nrow(data.W),
-      length(Y) != nrow(Z)
+      length(Y) != nrow(data.Z)
     )){
       stop("dimensionality of variables doesn't match")
     }
   }else{
-    Z = as.data.frame(matrix(nrow = nrow(Y),ncol = 0))
+    data.Z = as.data.frame(matrix(nrow = nrow(Y),ncol = 0))
   }
-  Z = as.matrix(data.Z)
+  Z = model.matrix(~ . , data = data.Z)
+  Z = Z[, -1, drop = FALSE]
 
 
 
@@ -100,7 +101,7 @@ ME.fcQR_CLS=function(data.Y, data.W, data.Z, tau = 0.5,
   Bs=bsplineS(observed_t, breaks = seq(t_interval[1],t_interval[2],length.out = 5), norder = bs_degree + 1)
 
   p_z=dim(Z)[2]
-
+  p_z0=dim(data.Z)[2]
 
   W=matrix(0, nrow = n, ncol = t_length)
   for(i in 1:repeat_num){
@@ -128,14 +129,14 @@ ME.fcQR_CLS=function(data.Y, data.W, data.Z, tau = 0.5,
   naive_basis=Bs%*%lm(naive_basis~Bs-1)$coefficients
   naive_score=delta*t(t(W)-colMeans(W))%*%naive_basis
 
-  naive_predictor=cbind(Z,naive_score)
+  naive_predictor=cbind(data.Z,naive_score)
 
-  BIC_naive=sapply(grid_k, L_BIC, Y=Y, pred=naive_predictor, tau=tau, p_z=p_z)
+  BIC_naive=sapply(grid_k, L_BIC, Y=Y, pred=naive_predictor, tau=tau, p_z=p_z0)
   K_optim_naive=grid_k[which.min(BIC_naive)]
 
 
-  naive_coeff=rq(Y~naive_predictor[,1:(K_optim_naive+p_z)],tau,method = "fn")$coefficient
-  naive_beta_t=as.matrix(naive_basis[,1:K_optim_naive])%*%naive_coeff[-(1:(p_z+1))]
+  naive_coeff=rq(Y~.,tau, data = naive_predictor[,1:(K_optim_naive+p_z0)], method = "fn")$coefficient
+  naive_beta_t=as.matrix(naive_basis[,1:K_optim_naive])%*%naive_coeff[length(naive_coeff)+1-(K_optim_naive:1)]
 
 
   estimated_Xbasis=as.matrix(delta^(-0.5)*eigen(make.positive.definite(Kernal_X))$vectors[,1:K_optim_naive])

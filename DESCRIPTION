@@ -1,7 +1,7 @@
 Package: MECfda
 Type: Package
 Title: Scalar-on-Function Regression with Measurement Error Correction
-Version: 0.2.0
+Version: 0.2.1
 Authors@R: c(
     person(given = "Heyang",   family = "Ji",                role = c("aut","cre","ctb","dtc"), email = "jihx1015@outlook.com", comment = c(ORCID = "0009-0001-7494-7227")),
     person(given = "Ufuk",     family = "Beyaztas",          role = c("aut","ctb","rev"), email = "ufuk.beyaztas@marmara.edu.tr", comment = c(ORCID = "0000-0002-5208-4950")),
@@ -27,23 +27,25 @@ Encoding: UTF-8
 LazyData: true
 RoxygenNote: 7.3.2
 Depends: R (>= 2.10),
-Imports: stats, lme4, quantreg, splines, dplyr, MASS, Matrix, gss,
-        corpcor, fda, magrittr, methods, nlme, glme, mgcv, refund,
+Imports: stats, utils, lme4, quantreg, splines, dplyr, MASS, Matrix,
+        gss, corpcor, fda, magrittr, methods, nlme, glme, mgcv, refund,
         pracma
 Suggests: knitr, rmarkdown
 VignetteBuilder: knitr
 NeedsCompilation: no
-Packaged: 2025-03-06 21:41:00 UTC; jihx1
-Author: Heyang Ji [aut, cre, ctb, dtc]
-    (<https://orcid.org/0009-0001-7494-7227>),
-  Ufuk Beyaztas [aut, ctb, rev] (<https://orcid.org/0000-0002-5208-4950>),
-  Nicolas Escobar-Velasquez [com]
-    (<https://orcid.org/0009-0006-0800-5692>),
+Packaged: 2025-06-30 07:14:05 UTC; jihx1
+Author: Heyang Ji [aut, cre, ctb, dtc] (ORCID:
+    <https://orcid.org/0009-0001-7494-7227>),
+  Ufuk Beyaztas [aut, ctb, rev] (ORCID:
+    <https://orcid.org/0000-0002-5208-4950>),
+  Nicolas Escobar-Velasquez [com] (ORCID:
+    <https://orcid.org/0009-0006-0800-5692>),
   Yuanyuan Luan [aut, ctb],
   Xiwei Chen [aut, ctb],
   Mengli Zhang [aut, ctb],
   Roger Zoh [aut, ths],
   Lan Xue [aut, ths],
-  Carmen Tekwe [aut, ths] (<https://orcid.org/0000-0002-1857-2416>)
+  Carmen Tekwe [aut, ths] (ORCID:
+    <https://orcid.org/0000-0002-1857-2416>)
 Repository: CRAN
-Date/Publication: 2025-03-06 22:00:02 UTC
+Date/Publication: 2025-06-30 07:30:02 UTC

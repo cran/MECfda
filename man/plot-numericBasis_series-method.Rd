@@ -4,10 +4,14 @@
 \alias{plot,numericBasis_series-method}
 \title{Plot numeric basis function summation series.}
 \usage{
-\S4method{plot}{numericBasis_series}(x)
+\S4method{plot}{numericBasis_series}(x, y, ...)
 }
 \arguments{
 \item{x}{A \code{\link{numericBasis_series}} object.}
+
+\item{y}{Ignored. Present for consistency with the generic \code{plot()} function.}
+
+\item{...}{other parameters to be passed through to plotting functions.}
 }
 \description{
 Plot numeric basis function summation series.

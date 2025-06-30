@@ -4,13 +4,14 @@
 \alias{plot,Fourier_series-method}
 \title{Plot Fourier basis summation series.}
 \usage{
-\S4method{plot}{Fourier_series}(x)
+\S4method{plot}{Fourier_series}(x, y, ...)
 }
 \arguments{
 \item{x}{A \code{\link{Fourier_series}} object.}
-}
-\value{
-No return value. Generate a scatter plot.
+
+\item{y}{Ignored. Present for consistency with the generic \code{plot()} function.}
+
+\item{...}{other parameters to be passed through to plotting functions.}
 }
 \description{
 Plot Fourier basis summation series.
