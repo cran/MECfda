@@ -3,7 +3,7 @@
 \name{ME.fcRegression_MEM}
 \alias{ME.fcRegression_MEM}
 \title{Use UP_MEM or MP_MEM substitution to apply
-(generalized) linear regression with one functional covariate with measurement error.}
+(generalized) linear regression with one functional covariate with measurement error}
 \usage{
 ME.fcRegression_MEM(
   data.Y,
@@ -16,7 +16,7 @@ ME.fcRegression_MEM(
   family.W = c("gaussian", "poisson"),
   family.Y = "gaussian",
   formula.Z,
-  basis.type = c("Fourier", "Bspline"),
+  basis.type = c("Fourier", "Bspline", "FPC"),
   basis.order = NULL,
   bs_degree = 3,
   smooth = FALSE,
@@ -51,25 +51,13 @@ means the domain of the functional covariate. Default is c(0,1), represent inter
 \item{family.Y}{A description of the error distribution
 and link function to be used in the model, see \code{\link[stats]{family}}.}
 
-\item{formula.Z}{A formula without the response variable,
-contains only scalar covariate(s), use the format of lme4 package if random effects exist.
-e.g. ~ Z_1 + (1|Z_2).
-If not assigned, include all scalar covariates and intercept term as fixed effects.}
+\item{formula.Z}{A formula without the response variable. See \code{\link{fcRegression}}.}
 
-\item{basis.type}{Type of function basis.
-Can only be assigned as one type even if there is more than one functional covariates.
-Available options: 'Fourier' or 'Bspline',
-represent Fourier basis and b-spline basis respectively.
-For the detailed form for Fourier and b-splines basis,
-see \code{\link{fourier_basis_expansion}} and \code{\link{bspline_basis_expansion}}.}
+\item{basis.type}{Type of function basis. See \code{\link{fcRegression}}.}
 
-\item{basis.order}{Indicate number of the function basis.
-When using Fourier basis \eqn{\frac{1}{2},\sin k t, \cos k t, k = 1,\dots,K},
-basis.order is the number \eqn{K}.
-When using b-splines basis \eqn{\{B_{i,p}(x)\}_{i=-p}^{k}}, basis.order is the number of splines,
-equal to \eqn{k+p+1}. (same as arguement \code{df} in \code{\link[splines]{bs}}.)
-May set a individual number for each functional covariate.
-When the element of this argument is less than the number of functional covariates, it will be used recursively.}
+\item{basis.order}{Basis size for the functional covariate. See \code{\link{fcRegression}}
+for its meaning under each basis type. If \code{NULL}, defaults to
+\code{ceiling(n^(1/4)) + 2}, where \eqn{n} is the number of subjects.}
 
 \item{bs_degree}{Degree of the piecewise polynomials if use b-splines basis, default is 3.
 See \code{degree} in \code{\link[splines]{bs}}.}
@@ -90,6 +78,11 @@ the exponential family rather than being limited to the Gaussian distribution.
 The MEM approach employs point-wise (UP_MEM) and multi-point-wise (MP_MEM) estimation
 procedures to avoid potential computational complexities caused by analyses of
 multi-level functional data and computations of potentially intractable and complex integrals.
+}
+\details{
+For Gaussian measurements, MP_MEM represents each subject's local
+trajectory by a single random-effect vector with an unstructured covariance
+across measurement points, including their shared subject-level variation.
 }
 \examples{
 data(MECfda.data.sim.0.1)

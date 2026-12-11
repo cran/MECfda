@@ -2,20 +2,20 @@
 % Please edit documentation in R/fc.beta.R
 \name{fc.beta}
 \alias{fc.beta}
-\alias{fc.beta,fcRegression-method}
-\alias{fc.beta,fcQR-method}
+\alias{fc.beta.fcRegression}
+\alias{fc.beta.fcQR}
 \title{Extract the value of coefficient parameter function}
 \usage{
 fc.beta(object, ...)
 
-\S4method{fc.beta}{fcRegression}(object, FC = 1, t_points = NULL)
+\method{fc.beta}{fcRegression}(object, FC = 1, t_points = NULL, ...)
 
-\S4method{fc.beta}{fcQR}(object, FC = 1, t_points = NULL)
+\method{fc.beta}{fcQR}(object, FC = 1, t_points = NULL, ...)
 }
 \arguments{
 \item{object}{An object that represents a functional covariates linear model.}
 
-\item{...}{More arguments.}
+\item{...}{Additional arguments for methods.}
 
 \item{FC}{An integer, represent the ordinal number of the functional covariate.
 Default is 1, which is take the first functional covariate.}
@@ -26,8 +26,12 @@ Default is 1, which is take the first functional covariate.}
 A numeric atomic vector
 }
 \description{
-Generic function to extract the value of coefficient parameter function of the covariates
+S3 generic function to extract the value of coefficient parameter function of the covariates
 from linear model with functional covariates at some certain points.
+}
+\details{
+Methods are provided for \code{fcRegression} and \code{fcQR} objects
+and their S3 subclasses.
 }
 \author{
 Heyang Ji

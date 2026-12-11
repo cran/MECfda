@@ -24,7 +24,7 @@ MP_MEM= function(model="gaussian", d = 3,smooth=FALSE, silent = FALSE, data){
         dplyr::mutate(time.cat = as.character(time))
       if(model=="gaussian"){
         if(cov.model =="us"){
-          mod =  suppressMessages(lmer(M ~ (1| seqn)+(0 + time.cat | seqn), data = temp))
+          mod = suppressMessages(lmer(M ~ (0 + time.cat | seqn), data = temp))
         }else if (cov.model =="id"){
           mod = suppressMessages(lmer(M ~ (1 | seqn)+(1|time.cat), data = temp))
         }
@@ -65,7 +65,7 @@ MP_MEM= function(model="gaussian", d = 3,smooth=FALSE, silent = FALSE, data){
         dplyr::mutate(time.cat = as.character(time))
       if(model=="gaussian"){
         if(cov.model =="us"){
-          mod =  suppressMessages(lmer(M ~ (1| seqn)+(0 + time.cat | seqn), data = temp))
+          mod = suppressMessages(lmer(M ~ (0 + time.cat | seqn), data = temp))
         }else if (cov.model =="id"){
           mod = suppressMessages(lmer(M ~ (1 | seqn)+(1|time.cat), data = temp))
         }

@@ -25,7 +25,7 @@ A numeric atomic vector.
 See \code{\link{bsplineSeries2fun}} and \code{\link{FourierSeries2fun}}.
 }
 \description{
-Generic function to compute function value from summation series of a functional basis.
+S4 generic function to compute function value from summation series of a functional basis.
 }
 \details{
 When applied to \code{\link{bspline_series}}      object, equivalent to \code{\link{bsplineSeries2fun}}.\cr

@@ -7,14 +7,15 @@
 #' The basis we use here is numerically represented by the value of basis functions
 #' at some points in the domain.
 #' @param object a \code{\link{functional_variable}} class object.
-#' The minimum and maximum of the slot \code{t_points} should be respectively
-#' equal to the slot \code{t_0} and slot \code{t_0} plus slot \code{period}.
+#' Its time domain and observation grid must match \code{num_basis}.
+#' Observations at the domain endpoints are not required.
 #' @param num_basis a \code{numeric_basis} class object, representing the function basis.
 #' See \code{\link{numeric_basis}}.
 #' @return Returns a numeric matrix, \eqn{(b_{ik})_{n\times p}},
 #' with an extra attribute \code{numeric_basis}, which is the \code{numeric_basis} object input
 #' by the argument \code{num_basis}.
 #' @export
+#' @include classDefintions.R functional_variable.R
 #' @author Heyang Ji
 setGeneric("numeric_basis_expansion",
            function(object,num_basis) standardGeneric("numeric_basis_expansion")

@@ -6,6 +6,7 @@
 #'
 #' @return Retruns a 2-element numeric vector.
 #' @export
+#' @include functional_variable.R
 #' @author Heyang Ji
 #' @examples fv = functional_variable(X=array(rnorm(12),dim = 4:3),period = 3)
 #' dim(fv)

@@ -11,8 +11,8 @@ numeric_basis_expansion(object, num_basis)
 }
 \arguments{
 \item{object}{a \code{\link{functional_variable}} class object.
-The minimum and maximum of the slot \code{t_points} should be respectively
-equal to the slot \code{t_0} and slot \code{t_0} plus slot \code{period}.}
+Its time domain and observation grid must match \code{num_basis}.
+Observations at the domain endpoints are not required.}
 
 \item{num_basis}{a \code{numeric_basis} class object, representing the function basis.
 See \code{\link{numeric_basis}}.}

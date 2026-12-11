@@ -22,27 +22,33 @@
 #' \deqn{K(s,t)=\text{Cov}(X(t),X(s))}
 #' a functional principal component (FPC) basis for \eqn{L^2(\Omega)}.
 #' @param object a \code{\link{functional_variable}} class object.
-#' The minimum and maximum of the slot \code{t_points} should be respectively
-#' equal to the slot \code{t_0} and slot \code{t_0} plus slot \code{period}.
+#' Measurement points must lie within \eqn{[t_0,t_0+T]}.
+#' The FPC basis is estimated at the supplied measurement points;
+#' observations at the domain endpoints are not required.
 #' @param npc The number of functional principal components. See \code{npc} in \code{\link[refund]{fpca.sc}}.
 #' @return Returns a numeric matrix, \eqn{(b_{ik})_{n\times p}},
 #' with an extra attribute \code{numeric_basis}, which represents the FPC basis.
 #' The attribute \code{numeric_basis} is a \code{numeric_basis} object. See \code{\link{numeric_basis}}.
+#' Its time domain and observation grid are inherited from \code{object}.
 #' The slot \code{basis_function} is also a numeric matrix, denoted as \eqn{(\zeta_{jk})_{m\times p}}
 #' \deqn{b_{ik} = \int_\Omega f(t)\xi_k(t) dt}
 #' \deqn{\zeta_{jk} = \xi_k(t_j)}
 #' @export
+#' @include classDefintions.R functional_variable.R
 #' @author Heyang Ji
 #' @importFrom refund fpca.sc
 #' @examples
 #' n<-50; ti<-seq(0,1,length.out=101)
 #' X<-t(sin(2*pi*ti)%*%t(rnorm(n,0,1)))
 #' object = functional_variable(X = X, t_0 = 0, period = 1, t_points = ti)
-#' a = FPC_basis_expansion(object,3L)
+#' a = FPC_basis_expansion(object,3)
 #' dim(a)
 
 setGeneric("FPC_basis_expansion",
-           function(object,npc) standardGeneric("FPC_basis_expansion")
+           function(object,npc){
+             npc = as.integer(npc)
+             standardGeneric("FPC_basis_expansion")
+           }
 
 )
 #' @rdname FPC_basis_expansion
@@ -57,8 +63,8 @@ setMethod("FPC_basis_expansion",
             t_0 = object@t_0
             period = object@period
 
-            if(t_0!=min(t_points) | (t_0+period)!=max(t_points)){
-              stop("The minimum and maximum and  of t_points should be t_0 and t_0 + period.")
+            if(any(t_points < t_0 | t_points > t_0 + period)){
+              stop("t_points must lie within [t_0, t_0 + period].")
             }
 
 
@@ -69,7 +75,9 @@ setMethod("FPC_basis_expansion",
             colnames(eigenfunctions) = paste0('FPC',1:npc)
 
             FPC_basis = numeric_basis(basis_function = eigenfunctions,
-                                      t_points = t_points)
+                                      t_points = t_points,
+                                      t_0 = t_0,
+                                      period = period)
             attr(ip_fpc,'numeric_basis') = FPC_basis
             # attributes(ip_fpc)$numeric_basis
             # attr(ip_fpc,'numeric_basis')

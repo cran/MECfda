@@ -406,7 +406,7 @@ The key slots include:
 
 #### Function `basis2fun`
 
-The generic function `basis2fun` is provided for `Fourier_series`, `bspline_series`, and `numericBasis_series` objects. 
+The S4 generic function `basis2fun` is provided for `Fourier_series`, `bspline_series`, and `numericBasis_series` objects.
 For a `Fourier_series`      object, it is equivalent to `FourierSeries2fun`; 
 for a `bspline_series`      object, it is equivalent to `bsplineSeries2fun`;
 For a `numericBasis_series` object, it is equivalent to `numericBasisSeries2fun`.
@@ -416,6 +416,8 @@ For a `numericBasis_series` object, it is equivalent to `numericBasisSeries2fun`
 basis2fun(fsc,seq(0,1,0.05))
 basis2fun(bss,seq(0,24,0.5))
 ```
+
+The plot methods for all three series classes can be called with either `plot(object)` or `graphics::plot(object)`. Both interfaces accept graphical arguments such as `col`, `lty`, and `main`.
 
 ### Basis expansion methods for the `functional_variable` class
 
@@ -491,7 +493,7 @@ The function returns an s3 object of class `fcRegression`, which is a list conta
 5. **data:** The original data provided to the model.
 6. **bs_degree:** The degree of the b-spline basis, same as specified in the input (included only when the b-spline basis is used).
 
-Additionally, the `predict` method can be used to obtain predicted values from the fitted model, and the `fc.beta` method is available to evaluate the estimated function-valued coefficient parameters $\beta_l(t)$.
+Additionally, the `predict` method can be used to obtain predicted values from the fitted model, and the S3 generic `fc.beta` is available to evaluate the estimated function-valued coefficient parameters $\beta_l(t)$.
 
 
 ```{r fcglmm}
@@ -534,7 +536,7 @@ The function returns an s3 object of class `fcQR`, which is a list containing th
 6. **bs_degree:** The degree of the b-spline basis, same as specified in the input (included only when the b-spline basis is used).
 
 
-Additionally, the `predict` method can be used to obtain predicted values from the fitted model, and the `fc.beta` method is available to evaluate the estimated function-valued coefficient parameters $\beta_l(t)$.
+Additionally, the `predict` method can be used to obtain predicted values from the fitted model, and the S3 generic `fc.beta` is available to evaluate the estimated function-valued coefficient parameters $\beta_l(t)$.
 
 ```{r fcqr}
 data(MECfda.data.sim.0.0)

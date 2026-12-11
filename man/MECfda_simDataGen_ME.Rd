@@ -20,7 +20,7 @@ MECfda_simDataGen_ME(
 
 \item{forwhich}{For which method of measurement error bias correction method
 the data set is generated.
-There are two options: 'MEM','IV','CLS','IV.SIMEX'.}
+Available options: \code{'MEM'}, \code{'IV'}, \code{'CLS'}, and \code{'IV.SIMEX'}.}
 
 \item{t_interval}{A 2-element vector, represents an interval,
 means the domain of the functional covariate.

@@ -12,6 +12,7 @@
 #'
 #' @return A numeric atomic vector
 #' @export
+#' @include classDefintions.R
 #' @author Heyang Ji
 #' @examples fsc = Fourier_series(
 #'            double_constant = 0.5,

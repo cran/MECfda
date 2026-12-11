@@ -11,9 +11,13 @@
 #'
 #' @return Returns a numeric matrix, \eqn{(b_{ik})_{n\times p}}, where \eqn{b_{ik} = \int_\Omega f(t)\rho_k(t) dt}.
 #' @export
+#' @include functional_variable.R
 #' @author Heyang Ji
 setGeneric("fourier_basis_expansion",
-           function(object,order_fourier_basis) standardGeneric("fourier_basis_expansion")
+           function(object,order_fourier_basis){
+             order_fourier_basis = as.integer(order_fourier_basis)
+             standardGeneric("fourier_basis_expansion")
+           }
 
 )
 #' @rdname fourier_basis_expansion
@@ -22,7 +26,6 @@ setMethod("fourier_basis_expansion",
           signature(object="functional_variable",
                     order_fourier_basis = "integer"),
           function(object,order_fourier_basis){
-
             N = nrow(object@X)
             n_t = ncol(object@X)
             t_points = object@t_points

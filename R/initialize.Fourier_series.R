@@ -1,3 +1,5 @@
+#' @include classDefintions.R
+#' @noRd
 setMethod("initialize", signature(.Object="Fourier_series"),
           function(.Object, double_constant = 0, sin = 0, cos = 0, k_sin = NULL,k_cos = NULL,t_0 = 0, period = 2*pi){
             .Object@double_constant = double_constant

@@ -4,6 +4,7 @@
 #'
 #' @return A list that contains the coefficients.
 #' @export
+#' @include classDefintions.R
 #' @author Heyang Ji
 #' @examples fsc = Fourier_series(
 #'            double_constant = 0.5,

@@ -57,8 +57,9 @@ overflow: visible;
 }
 </style>
 <style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -69,7 +70,7 @@ div.sourceCode { overflow: auto; }
 }
 @media print {
 pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
 }
 pre.numberSource code
 { counter-reset: source-line 0; }
@@ -830,7 +831,7 @@ represented by a <code>numeric_basis</code> object.</li>
 </div>
 <div id="function-basis2fun" class="section level4">
 <h4>Function <code>basis2fun</code></h4>
-<p>The generic function <code>basis2fun</code> is provided for
+<p>The S4 generic function <code>basis2fun</code> is provided for
 <code>Fourier_series</code>, <code>bspline_series</code>, and
 <code>numericBasis_series</code> objects. For a
 <code>Fourier_series</code> object, it is equivalent to
@@ -851,6 +852,10 @@ object, it is equivalent to <code>bsplineSeries2fun</code>; For a
 <span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt; [29] 0.7642747 0.7899969 0.8233507 0.8654574 0.9174383 0.9804145 1.0555073</span></span>
 <span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt; [36] 1.1438380 1.2465278 1.3634786 1.4897151 1.6190430 1.7452675 1.8621942</span></span>
 <span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="co">#&gt; [43] 1.9636285 2.0433759 2.0952418 2.1130317 2.0905511 2.0216053 1.9000000</span></span></code></pre></div>
+<p>The plot methods for all three series classes can be called with
+either <code>plot(object)</code> or <code>graphics::plot(object)</code>.
+Both interfaces accept graphical arguments such as <code>col</code>,
+<code>lty</code>, and <code>main</code>.</p>
 </div>
 </div>
 <div id="basis-expansion-methods-for-the-functional_variable-class" class="section level3">
@@ -971,9 +976,9 @@ as specified in the input (included only when the b-spline basis is
 used).</li>
 </ol>
 <p>Additionally, the <code>predict</code> method can be used to obtain
-predicted values from the fitted model, and the <code>fc.beta</code>
-method is available to evaluate the estimated function-valued
-coefficient parameters <span class="math inline">\(\beta_l(t)\)</span>.</p>
+predicted values from the fitted model, and the S3 generic
+<code>fc.beta</code> is available to evaluate the estimated
+function-valued coefficient parameters <span class="math inline">\(\beta_l(t)\)</span>.</p>
 <div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="fu">data</span>(MECfda.data.sim.<span class="fl">0.0</span>)</span>
 <span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>res <span class="ot">=</span> <span class="fu">fcRegression</span>(<span class="at">FC =</span> MECfda.data.sim.<span class="fl">0.0</span><span class="sc">$</span>FC, </span>
 <span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>                   <span class="at">Y=</span>MECfda.data.sim.<span class="fl">0.0</span><span class="sc">$</span>Y, </span>
@@ -1033,9 +1038,9 @@ as specified in the input (included only when the b-spline basis is
 used).</li>
 </ol>
 <p>Additionally, the <code>predict</code> method can be used to obtain
-predicted values from the fitted model, and the <code>fc.beta</code>
-method is available to evaluate the estimated function-valued
-coefficient parameters <span class="math inline">\(\beta_l(t)\)</span>.</p>
+predicted values from the fitted model, and the S3 generic
+<code>fc.beta</code> is available to evaluate the estimated
+function-valued coefficient parameters <span class="math inline">\(\beta_l(t)\)</span>.</p>
 <div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a><span class="fu">data</span>(MECfda.data.sim.<span class="fl">0.0</span>)</span>
 <span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>res <span class="ot">=</span> <span class="fu">fcQR</span>(<span class="at">FC =</span> MECfda.data.sim.<span class="fl">0.0</span><span class="sc">$</span>FC, </span>
 <span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>           <span class="at">Y=</span>MECfda.data.sim.<span class="fl">0.0</span><span class="sc">$</span>Y, </span>

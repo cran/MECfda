@@ -65,7 +65,7 @@ ME.fcQR_CLS=function(data.Y, data.W, data.Z, tau = 0.5,
 
 
 
-  if(!methods::hasArg(data.Z)){
+  if(missing(data.Z)){
     data.Z = NULL
   }
   if(!is.null(data.Z)){

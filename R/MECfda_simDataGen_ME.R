@@ -5,7 +5,7 @@
 #' @param J_W Number of repeated measurement (period), if applicable.
 #' @param forwhich For which method of measurement error bias correction method
 #' the data set is generated.
-#' There are two options: 'MEM','IV','CLS','IV.SIMEX'.
+#' Available options: \code{'MEM'}, \code{'IV'}, \code{'CLS'}, and \code{'IV.SIMEX'}.
 #' @param t_interval A 2-element vector, represents an interval,
 #' means the domain of the functional covariate.
 #' Default is \code{c(0,1)}, represent interval \eqn{[0,1]}.
@@ -25,6 +25,9 @@
 #' @importFrom MASS mvrnorm
 MECfda_simDataGen_ME = function(N = 100, J_W = 7, forwhich = c('MEM','IV','CLS','IV.SIMEX'),
                                 t_interval = c(0,1),n_t=24,seed = 0){
+
+  forwhich <- match.arg(forwhich)
+
   set.seed(seed)
   Stationary_Gaussian_Process_Generation = function(time_points, ker_fun, mu = 0, Sigma_matrix = NULL){
     n = length(time_points)

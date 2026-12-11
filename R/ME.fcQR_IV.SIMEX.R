@@ -27,34 +27,37 @@
 #' @param t_interval A 2-element vector, represents an interval,
 #' means the domain of the functional covariate. Default is c(0,1), represent interval \eqn{[0,1]}.
 #' @param t_points Sequence of the measurement (time) points, default is \code{NULL}.
-#' @param formula.Z A formula without the response variable,
-#' contains only scalar covariate(s), no random effects. If not assigned,
-#' include all scalar covariates and intercept term.
+#' @param formula.Z A formula without the response variable. See \code{\link{fcQR}}.
 #' @param basis.type Type of funtion basis.
 #' Can only be assigned as one type even if there is more than one functional covariates.
-#' Available options: 'Fourier' or 'Bspline', represent Fourier basis and b-spline basis respectively.
-#' For the detailed form for Fourier and b-splines basis,
-#' see \code{\link{fourier_basis_expansion}} and \code{\link{bspline_basis_expansion}}.
-#' @param basis.order Indicate number of the function basis.
-#' When using Fourier basis \eqn{\frac{1}{2},\sin k t, \cos k t, k = 1,\dots,K},
-#' basis.order is the number \eqn{K}.
-#' When using b-splines basis \eqn{\{B_{i,p}(x)\}_{i=-p}^{k}},
-#' basis.order is the number of splines, equal to \eqn{k+p+1}.
-#' (same as arguement \code{df} in \code{\link[splines]{bs}}.)
-#' May set a individual number for each functional covariate.
-#' When the element of this argument is less than the number of functional covariates,
-#' it will be used recursively.
-#' @param bs_degree Degree of the piecewise polynomials if use b-splines basis,
-#' default is 3. See \code{degree} in \code{\link[splines]{bs}}.
+#' Available options: \code{'Fourier'} or \code{'Bspline'} or \code{'FPC'},
+#' represent Fourier basis, b-spline basis, and functional principal component (FPC) basis respectively.
+#' For the detailed form for Fourier, b-splines, and FPC basis,
+#' see
+#' \code{\link{fourier_basis_expansion}},
+#' \code{\link{bspline_basis_expansion}}, and
+#' \code{\link{FPC_basis_expansion}}.
+#' @param basis.order Basis size for the functional covariate.
+#' For Fourier bases, the maximum harmonic order \eqn{K}, giving \eqn{2K+1}
+#' basis functions including the constant.
+#' For B-spline bases, the number of basis functions (\code{df} in
+#' \code{\link[splines]{bs}}, with \code{intercept = TRUE}).
+#' For FPC bases, the number of functional principal components
+#' (\code{npc} in \code{\link[refund]{fpca.sc}}).
+#' If \code{NULL}, defaults to \code{ceiling(n^(1/4)) + 2},
+#' where \eqn{n} is the number of subjects.
+#' @param bs_degree Degree of the piecewise polynomials if use b-splines basis, default is 3.
+#' See \code{degree} in \code{\link[splines]{bs}}.
 #'
 #' @return Returns a ME.fcQR_IV.SIMEX class object.
 #' It is a list that contains the following elements.
-#' \item{coef.X}{A Fourier_series or bspline_series object,
-#' represents the functional coefficient parameter of the functional covariate.}
+#' \item{coef.X}{A \code{Fourier_series}, \code{bspline_series}, or
+#' \code{numericBasis_series} object for Fourier, B-spline, or FPC bases, respectively,
+#' representing the functional coefficient of the functional covariate.}
 #' \item{coef.Z}{The estimate of the linear coefficients of the scalar covariates.}
 #' \item{coef.all}{Original estimate of linear coefficients.}
 #' \item{function.basis.type}{Type of funtion basis used.}
-#' \item{basis.order}{Same as in the input arguements.}
+#' \item{basis.order}{Basis size used in the fit.}
 #' \item{t_interval}{A 2-element vector, represents an interval,
 #' means the domain of the functional covariate.}
 #' \item{t_points}{Sequence of the measurement (time) points.}
@@ -80,14 +83,17 @@
 ME.fcQR_IV.SIMEX = function(data.Y, data.W, data.Z, data.M, tau = 0.5,
                             t_interval = c(0,1), t_points = NULL,
                             formula.Z,
-                            basis.type = c('Fourier','Bspline'),basis.order = NULL, bs_degree = 3){
+                            basis.type = c('Fourier','Bspline','FPC'),basis.order = NULL, bs_degree = 3){
+
+  basis.type = match.arg(basis.type)
+
   data.Y = as.data.frame(data.Y)
   if(is.null(colnames(data.Y))) colnames(data.Y) = 'Y'
 
-  if(!methods::hasArg(formula.Z)){
+  if(missing(formula.Z)){
     formula.Z = NULL
   }
-  if(!methods::hasArg(data.Z)){
+  if(missing(data.Z)){
     data.Z = NULL
   }
   if(!is.null(data.Z)){
@@ -123,6 +129,11 @@ ME.fcQR_IV.SIMEX = function(data.Y, data.W, data.Z, data.M, tau = 0.5,
             'Bspline' = {
               W_i = bspline_basis_expansion(data.W,basis.order,bs_degree)
               M_i = bspline_basis_expansion(M.new, basis.order,bs_degree)
+            },
+            'FPC' = {
+              W_i = FPC_basis_expansion(data.W,basis.order)
+              FPC_basis = attr(W_i,'numeric_basis')
+              M_i = numeric_basis_expansion(M.new, FPC_basis)
             }
     )
     colnames(W_i) = paste('W_be',colnames(W_i),sep = '.')
@@ -183,14 +194,20 @@ ME.fcQR_IV.SIMEX = function(data.Y, data.W, data.Z, data.M, tau = 0.5,
           'Bspline' = {
             # col.X = stringr::str_detect(names(res.coef),'W_be') & stringr::str_detect(names(res.coef),'bs')
             col.X = grepl('W_be',names(res.coef), fixed = TRUE) & grepl('bs',names(res.coef), fixed = TRUE)
-            # coef.X = bspline_series(coef = c(res.coef[stringr::str_detect(names(res.coef),'W_be') & stringr::str_detect(names(res.coef),'bs')]),
-            coef.X = bspline_series(coef = c(res.coef[grepl('W_be',names(res.coef), fixed = TRUE) & grepl('bs',names(res.coef), fixed = TRUE)]),
+            coef.X = bspline_series(coef = c(res.coef[col.X]),
                                     bspline_basis = bspline_basis(
                                       Boundary.knots = c(t_interval[1],t_interval[2]),
                                       df             = basis.order,
                                       degree         = bs_degree
                                     )
             )
+          },
+          'FPC' = {
+            col.X = grepl('W_be',names(res.coef), fixed = TRUE) & grepl('FPC',names(res.coef), fixed = TRUE)
+            coef.X = numericBasis_series(coef = c(res.coef[col.X]),
+                                         numeric_basis = FPC_basis
+            )
+
           }
   )
   coef.Z = res.coef[!col.X]

@@ -20,10 +20,14 @@
 #'
 #' @return Returns a numeric matrix, \eqn{(b_{ik})_{n\times p}}, where \eqn{b_{ik} = \int_\Omega f(t)\rho_k(t) dt}.
 #' @export
+#' @include functional_variable.R
 #' @author Heyang Ji
 #' @importFrom splines bs
 setGeneric("bspline_basis_expansion",
-           function(object,n_splines,bs_degree) standardGeneric("bspline_basis_expansion")
+           function(object,n_splines,bs_degree){
+             n_splines = as.integer(n_splines)
+             standardGeneric("bspline_basis_expansion")
+           }
 
 )
 #' @rdname bspline_basis_expansion

@@ -32,26 +32,25 @@
 #' \code{\link{fourier_basis_expansion}},
 #' \code{\link{bspline_basis_expansion}}, and
 #' \code{\link{FPC_basis_expansion}}.
-#' @param basis.order Indicate number of the function basis.
-#' When using Fourier basis \eqn{\frac{1}{2},\sin k t, \cos k t, k = 1,\dots,p_f},
-#' \code{basis.order} is the number \eqn{p_f}.
-#' When using b-splines basis \eqn{\{B_{i,p}(x)\}_{i=-p}^{k}},
-#' \code{basis.order} is the number of splines, equal to \eqn{k+p+1}.
-#' (same as arguement \code{df} in \code{\link[splines]{bs}}.)
-#' When using FPC basis, \code{basis.order} is the number of functional principal components.
-#' May set a individual number for each functional covariate.
-#' When the element of this argument is less than the number of functional covariates,
-#' it will be used recursively.
+#' @param basis.order Basis size. For Fourier bases, the maximum harmonic order
+#' \eqn{K}, giving \eqn{2K+1} basis functions including the constant.
+#' For B-spline bases, the number of basis functions (\code{df} in
+#' \code{\link[splines]{bs}}, with \code{intercept = TRUE}).
+#' For FPC bases, the number of functional principal components
+#' (\code{npc} in \code{\link[refund]{fpca.sc}}).
+#' Supply a single value or one value per functional covariate.
+#' Shorter vectors are recycled in covariate order.
 #' @param bs_degree Degree of the piecewise polynomials if use b-splines basis,
 #' default is 3. See \code{degree} in \code{\link[splines]{bs}}.
 #'
 #' @return fcRegression returns an object of class "fcRegression".
 #'     It is a list that contains the following elements.
 #'     \item{regression_result}{Result of the regression.}
-#'     \item{FC.BasisCoefficient}{A list of \code{Fourier_series} or \code{bspline_series} or \code{numeric_basis} object(s),
-#'     represents the functional linear coefficient(s) of the functional covariates.}
+#'     \item{FC.BasisCoefficient}{A list of \code{Fourier_series} or \code{bspline_series} or \code{numericBasis_series} object(s),
+#'     represents the functional linear coefficient(s) of the functional covariates.
+#'     Each FPC coefficient series contains the basis estimated from its corresponding functional covariate.}
 #'     \item{function.basis.type}{Type of funtion basis used.}
-#'     \item{basis.order}{Same as in the arguemnets.}
+#'     \item{basis.order}{Basis size used for each functional covariate.}
 #'     \item{data}{Original data.}
 #'     \item{bs_degree}{Degree of the splines, returned only if b-splines basis is used.}
 #' @export
@@ -61,17 +60,18 @@
 #' res = fcRegression(FC = MECfda.data.sim.0.0$FC, Y=MECfda.data.sim.0.0$Y, Z=MECfda.data.sim.0.0$Z,
 #'                    basis.order = 5, basis.type = c('Bspline'),
 #'                    formula.Z = ~ Z_1 + (1|Z_2))
-#' @importFrom methods hasArg
 #' @importFrom lme4 lmer
 #' @importFrom lme4 glmer
 #' @import stats
 fcRegression = function(Y, FC, Z, formula.Z , family = gaussian(link = "identity"),
                         basis.type = c('Fourier','Bspline','FPC'), basis.order = 6L, bs_degree = 3){
 
-  if(!methods::hasArg(Z)){
+  basis.type = match.arg(basis.type)
+
+  if(missing(Z)){
     Z = NULL
   }
-  if(!methods::hasArg(formula.Z)){
+  if(missing(formula.Z)){
     formula.Z = NULL
   }
 
@@ -140,11 +140,12 @@ fcRegression = function(Y, FC, Z, formula.Z , family = gaussian(link = "identity
             },
             'FPC' = {
               BE = NULL
+              FPC_bases = vector('list',length(fc_list))
               for (i in 1:length(fc_list)) {
                 X = fc_list[[i]]
                 n_k = basis.order[i]
                 BE_X = FPC_basis_expansion(X,n_k)
-                FPC_basis = attr(BE_X,'numeric_basis')
+                FPC_bases[[i]] = attr(BE_X,'numeric_basis')
                 colnames(BE_X) = paste(names(fc_list)[i],colnames(BE_X),sep = '.')
                 BE = cbind(BE,BE_X)
               }
@@ -251,7 +252,7 @@ fcRegression = function(Y, FC, Z, formula.Z , family = gaussian(link = "identity
                 FP_basisCoef = append(FP_basisCoef,
                                       # numericBasis_series(coef = c(res.coef[stringr::str_detect(names(res.coef),fv_name) & stringr::str_detect(names(res.coef),'FPC')]),
                                       numericBasis_series(coef = c(res.coef[grepl(fv_name,names(res.coef), fixed = TRUE) & grepl('FPC',names(res.coef), fixed = TRUE)]),
-                                                          numeric_basis = FPC_basis
+                                                          numeric_basis = FPC_bases[[i]]
                                       ))
               }
       )

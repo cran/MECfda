@@ -12,7 +12,6 @@
 #' @return See \code{\link[quantreg]{predict.rq}}.
 #' @export
 #' @author Heyang Ji
-#' @importFrom methods hasArg
 
 # setMethod("predict",
 #           signature(object="fcQR"),
@@ -22,7 +21,7 @@
 # )
 #################################################################################
 predict.fcQR = function(object,newData.FC,newData.Z = NULL, ...) {
-  if(!methods::hasArg(newData.FC)){
+  if(missing(newData.FC)){
     if(!is.null(newData.Z)){
       stop('newData.FC must be input')
     }else{

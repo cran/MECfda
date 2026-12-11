@@ -26,9 +26,11 @@
 #'                    basis.order = 3, basis.type = c('Fourier'),
 #'                    family = binomial(link = "logit"))
 #' @importFrom MASS mvrnorm
-#' @importFrom methods hasArg
 MECfda_simDataGen_fcReg = function(N = 100, distribution = c('Gaussian','Bernoulli'),
                                    t_interval,t_points,n_t=100,seed = 0){
+
+  distribution <- match.arg(distribution)
+
   sigmoid = function(x) 1/(1+exp(-x))
   Stationary_Gaussian_Process_Generation = function(time_points, ker_fun, mu = 0, Sigma_matrix = NULL){
     n = length(time_points)
@@ -43,9 +45,9 @@ MECfda_simDataGen_fcReg = function(N = 100, distribution = c('Gaussian','Bernoul
     }
     MASS::mvrnorm(1,mu,Sigma_matrix)
   }
-  if(methods::hasArg(t_points)){
+  if(!missing(t_points)){
     n_t = length(t_points)
-    if(!methods::hasArg(t_interval)){
+    if(missing(t_interval)){
       t_interval = range(t_points)
     }else{
       if(any(t_points<t_interval[1]) | any(t_points>t_interval[2])){
@@ -55,7 +57,7 @@ MECfda_simDataGen_fcReg = function(N = 100, distribution = c('Gaussian','Bernoul
     t_0 = t_interval[1]
     period = t_interval[2] - t_interval[1]
   }else{
-    if(!methods::hasArg(t_interval)){
+    if(missing(t_interval)){
       t_interval = c(0,1)
     }
     t_0 = t_interval[1]

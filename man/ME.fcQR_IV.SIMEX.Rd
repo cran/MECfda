@@ -14,7 +14,7 @@ ME.fcQR_IV.SIMEX(
   t_interval = c(0, 1),
   t_points = NULL,
   formula.Z,
-  basis.type = c("Fourier", "Bspline"),
+  basis.type = c("Fourier", "Bspline", "FPC"),
   basis.order = NULL,
   bs_degree = 3
 )
@@ -42,38 +42,41 @@ means the domain of the functional covariate. Default is c(0,1), represent inter
 
 \item{t_points}{Sequence of the measurement (time) points, default is \code{NULL}.}
 
-\item{formula.Z}{A formula without the response variable,
-contains only scalar covariate(s), no random effects. If not assigned,
-include all scalar covariates and intercept term.}
+\item{formula.Z}{A formula without the response variable. See \code{\link{fcQR}}.}
 
 \item{basis.type}{Type of funtion basis.
 Can only be assigned as one type even if there is more than one functional covariates.
-Available options: 'Fourier' or 'Bspline', represent Fourier basis and b-spline basis respectively.
-For the detailed form for Fourier and b-splines basis,
-see \code{\link{fourier_basis_expansion}} and \code{\link{bspline_basis_expansion}}.}
+Available options: \code{'Fourier'} or \code{'Bspline'} or \code{'FPC'},
+represent Fourier basis, b-spline basis, and functional principal component (FPC) basis respectively.
+For the detailed form for Fourier, b-splines, and FPC basis,
+see
+\code{\link{fourier_basis_expansion}},
+\code{\link{bspline_basis_expansion}}, and
+\code{\link{FPC_basis_expansion}}.}
 
-\item{basis.order}{Indicate number of the function basis.
-When using Fourier basis \eqn{\frac{1}{2},\sin k t, \cos k t, k = 1,\dots,K},
-basis.order is the number \eqn{K}.
-When using b-splines basis \eqn{\{B_{i,p}(x)\}_{i=-p}^{k}},
-basis.order is the number of splines, equal to \eqn{k+p+1}.
-(same as arguement \code{df} in \code{\link[splines]{bs}}.)
-May set a individual number for each functional covariate.
-When the element of this argument is less than the number of functional covariates,
-it will be used recursively.}
+\item{basis.order}{Basis size for the functional covariate.
+For Fourier bases, the maximum harmonic order \eqn{K}, giving \eqn{2K+1}
+basis functions including the constant.
+For B-spline bases, the number of basis functions (\code{df} in
+\code{\link[splines]{bs}}, with \code{intercept = TRUE}).
+For FPC bases, the number of functional principal components
+(\code{npc} in \code{\link[refund]{fpca.sc}}).
+If \code{NULL}, defaults to \code{ceiling(n^(1/4)) + 2},
+where \eqn{n} is the number of subjects.}
 
-\item{bs_degree}{Degree of the piecewise polynomials if use b-splines basis,
-default is 3. See \code{degree} in \code{\link[splines]{bs}}.}
+\item{bs_degree}{Degree of the piecewise polynomials if use b-splines basis, default is 3.
+See \code{degree} in \code{\link[splines]{bs}}.}
 }
 \value{
 Returns a ME.fcQR_IV.SIMEX class object.
 It is a list that contains the following elements.
-\item{coef.X}{A Fourier_series or bspline_series object,
-represents the functional coefficient parameter of the functional covariate.}
+\item{coef.X}{A \code{Fourier_series}, \code{bspline_series}, or
+\code{numericBasis_series} object for Fourier, B-spline, or FPC bases, respectively,
+representing the functional coefficient of the functional covariate.}
 \item{coef.Z}{The estimate of the linear coefficients of the scalar covariates.}
 \item{coef.all}{Original estimate of linear coefficients.}
 \item{function.basis.type}{Type of funtion basis used.}
-\item{basis.order}{Same as in the input arguements.}
+\item{basis.order}{Basis size used in the fit.}
 \item{t_interval}{A 2-element vector, represents an interval,
 means the domain of the functional covariate.}
 \item{t_points}{Sequence of the measurement (time) points.}

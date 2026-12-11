@@ -10,7 +10,7 @@ fcQR(
   Z,
   formula.Z,
   tau = 0.5,
-  basis.type = c("Fourier", "Bspline"),
+  basis.type = c("Fourier", "Bspline", "FPC"),
   basis.order = 6L,
   bs_degree = 3
 )
@@ -41,16 +41,14 @@ see
 \code{\link{bspline_basis_expansion}}, and
 \code{\link{FPC_basis_expansion}}.}
 
-\item{basis.order}{Indicate number of the function basis.
-When using Fourier basis \eqn{\frac{1}{2},\sin k t, \cos k t, k = 1,\dots,K},
-\code{basis.order} is the number \eqn{K}.
-When using b-splines basis \eqn{\{B_{i,p}(x)\}_{i=-p}^{k}},
-\code{basis.order} is the number of splines, equal to \eqn{k+p+1}.
-When using FPC basis, \code{basis.order} is the number of functional principal components.
-(same as arguement \code{df} in \code{\link[splines]{bs}}.)
-May set a individual number for each functional covariate.
-When the element of this argument is less than the number of functional covariates,
-it will be used recursively.}
+\item{basis.order}{Basis size. For Fourier bases, the maximum harmonic order
+\eqn{K}, giving \eqn{2K+1} basis functions including the constant.
+For B-spline bases, the number of basis functions (\code{df} in
+\code{\link[splines]{bs}}, with \code{intercept = TRUE}).
+For FPC bases, the number of functional principal components
+(\code{npc} in \code{\link[refund]{fpca.sc}}).
+Supply a single value or one value per functional covariate.
+Shorter vectors are recycled in covariate order.}
 
 \item{bs_degree}{Degree of the piecewise polynomials if use b-splines basis, default is 3.
 See \code{degree} in \code{\link[splines]{bs}}.}
@@ -59,10 +57,11 @@ See \code{degree} in \code{\link[splines]{bs}}.}
 fcQR returns an object of class "fcQR".
     It is a list that contains the following elements.
     \item{regression_result}{Result of the regression.}
-    \item{FC.BasisCoefficient}{A list of Fourier_series or bspline_series object(s),
-    represents the functional linear coefficient(s) of the functional covariates.}
+    \item{FC.BasisCoefficient}{A list of \code{Fourier_series} or \code{bspline_series} or \code{numericBasis_series} object(s),
+    represents the functional linear coefficient(s) of the functional covariates.
+    Each FPC coefficient series contains the basis estimated from its corresponding functional covariate.}
     \item{function.basis.type}{Type of funtion basis used.}
-    \item{basis.order}{Same as in the arguemnets.}
+    \item{basis.order}{Basis size used for each functional covariate.}
     \item{data}{Original data.}
     \item{bs_degree}{Degree of the splines, returned only if b-splines basis is used.}
 }

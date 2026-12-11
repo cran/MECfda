@@ -24,7 +24,6 @@
 #'                    formula.Z = ~ Z_1 + (1|Z_2))
 #' data(MECfda.data.sim.1.0)
 #' predict(object = res, newData.FC = MECfda.data.sim.1.0$FC,newData.Z = MECfda.data.sim.1.0$Z)
-#' @importFrom methods hasArg
 
 
 # setMethod("predict",
@@ -35,7 +34,7 @@
 # )
 ###################################################################################
 predict.fcRegression = function(object,newData.FC,newData.Z = NULL, ...) {
-  if(!methods::hasArg(newData.FC)){
+  if(missing(newData.FC)){
     if(!is.null(newData.Z)){
       stop('newData.FC must be input')
     }else{

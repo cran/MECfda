@@ -1,3 +1,5 @@
+#' @include functional_variable.R
+#' @noRd
 setMethod("initialize", signature(.Object="functional_variable"),
           function(.Object, X, t_0 = 0, period = 1, t_points = NULL){
             .Object@X = X

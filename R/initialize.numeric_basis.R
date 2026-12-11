@@ -1,3 +1,5 @@
+#' @include classDefintions.R
+#' @noRd
 setMethod("initialize", signature(.Object="numeric_basis"),
           function(.Object, basis_function, t_points, t_0 = 0, period = 1){
             # if(nrow(basis_function)<ncol(basis_function)){

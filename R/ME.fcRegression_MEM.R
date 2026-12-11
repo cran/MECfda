@@ -1,5 +1,5 @@
 #' @title Use UP_MEM or MP_MEM substitution to apply
-#' (generalized) linear regression with one functional covariate with measurement error.
+#' (generalized) linear regression with one functional covariate with measurement error
 #' @description
 #' The Mixed-effect model (MEM) approach is a two-stage-based method that employs functional mixed-effects models.
 #' It allows us to delve into the nonlinear measurement error model,
@@ -9,6 +9,9 @@
 #' The MEM approach employs point-wise (UP_MEM) and multi-point-wise (MP_MEM) estimation
 #' procedures to avoid potential computational complexities caused by analyses of
 #' multi-level functional data and computations of potentially intractable and complex integrals.
+#' @details For Gaussian measurements, MP_MEM represents each subject's local
+#' trajectory by a single random-effect vector with an unstructured covariance
+#' across measurement points, including their shared subject-level variation.
 #' @references Luan, Yuanyuan, et al. "Scalable regression calibration approaches to
 #' correcting measurement error in multi-level generalized functional linear regression models
 #' with heteroscedastic measurement errors." arXiv preprint arXiv:2305.12624 (2023).
@@ -30,30 +33,17 @@
 #' @param family.W Distribution of \eqn{W} given \eqn{X},  Available options: "gaussian","poisson".
 #' @param family.Y A description of the error distribution
 #' and link function to be used in the model, see \code{\link[stats]{family}}.
-#' @param formula.Z A formula without the response variable,
-#' contains only scalar covariate(s), use the format of lme4 package if random effects exist.
-#' e.g. ~ Z_1 + (1|Z_2).
-#' If not assigned, include all scalar covariates and intercept term as fixed effects.
-#' @param basis.type Type of function basis.
-#' Can only be assigned as one type even if there is more than one functional covariates.
-#' Available options: 'Fourier' or 'Bspline',
-#' represent Fourier basis and b-spline basis respectively.
-#' For the detailed form for Fourier and b-splines basis,
-#' see \code{\link{fourier_basis_expansion}} and \code{\link{bspline_basis_expansion}}.
-#' @param basis.order Indicate number of the function basis.
-#' When using Fourier basis \eqn{\frac{1}{2},\sin k t, \cos k t, k = 1,\dots,K},
-#' basis.order is the number \eqn{K}.
-#' When using b-splines basis \eqn{\{B_{i,p}(x)\}_{i=-p}^{k}}, basis.order is the number of splines,
-#' equal to \eqn{k+p+1}. (same as arguement \code{df} in \code{\link[splines]{bs}}.)
-#' May set a individual number for each functional covariate.
-#' When the element of this argument is less than the number of functional covariates, it will be used recursively.
+#' @param formula.Z A formula without the response variable. See \code{\link{fcRegression}}.
+#' @param basis.type Type of function basis. See \code{\link{fcRegression}}.
+#' @param basis.order Basis size for the functional covariate. See \code{\link{fcRegression}}
+#' for its meaning under each basis type. If \code{NULL}, defaults to
+#' \code{ceiling(n^(1/4)) + 2}, where \eqn{n} is the number of subjects.
 #' @param bs_degree Degree of the piecewise polynomials if use b-splines basis, default is 3.
 #' See \code{degree} in \code{\link[splines]{bs}}.
 #' @param smooth Whether to smooth the substitution of \eqn{X}. Default is \code{FALSE}.
 #' @param silent Whether not to show the state of the running of the function. Default is \code{TRUE}.
 #'
 #' @return Returns a \code{fcRegression} object. See \code{\link{fcRegression}}.
-#' @importFrom methods hasArg
 #' @importFrom magrittr `%>%`
 #' @importFrom nlme lme
 #' @importFrom nlme pdCompSymm
@@ -76,7 +66,7 @@ ME.fcRegression_MEM = function(data.Y, data.W, data.Z,
                                method = c('UP_MEM', 'MP_MEM', 'average'),
                                t_interval = c(0,1), t_points = NULL, d = 3,
                                family.W = c("gaussian","poisson"), family.Y = "gaussian", formula.Z,
-                               basis.type = c('Fourier','Bspline'),basis.order = NULL, bs_degree = 3,
+                               basis.type = c('Fourier','Bspline','FPC'),basis.order = NULL, bs_degree = 3,
                                smooth=FALSE, silent=TRUE){
   cov.model = "us"
   n   = dim(data.W)[1]
@@ -84,9 +74,10 @@ ME.fcRegression_MEM = function(data.Y, data.W, data.Z,
   m_w = dim(data.W)[3]
   if(is.null(basis.order)){basis.order = as.integer(ceiling(n^(1/4))+2)}
   if(is.null(t_points)){t_points = seq(t_interval[1], t_interval[2], length.out=t)}
-  # if(!methods::hasArg(formula.Z)){
-  #   formula.Z = NULL
-  # }
+
+  method <- match.arg(method)
+  family.W <- match.arg(family.W)
+
 
   if(method=="average"){
     M_t.log = log(data.W+1)

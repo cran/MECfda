@@ -1,6 +1,38 @@
 
 # **Changelog**
 
+## **Version 0.3.0**
+
+**Maintainer:** Heyang Ji  
+
+**Previous Version:** 0.2.1  
+
+### **Feature Enhancements**
+
+- Added support for functional principal component (FPC) basis expansion in `ME.fcQR_IV.SIMEX()`.
+
+### **Bug Fix**
+
+- Fixed FPC coefficient curves and predictions in `fcRegression()` and `fcQR()` with multiple functional covariates by retaining each covariate's own basis, including when their FPC counts differ.
+- Preserve the original time domain when constructing FPC bases so that expansion, instrument projection, prediction, and coefficient curve evaluation work on non-default intervals.
+- Allow FPC expansion on interior observation grids, including the default midpoint grid, while preserving observation locations and rejecting points outside the declared domain.
+- Removed a redundant random-intercept variance component from Gaussian MP_MEM calibration for both odd and even time windows.
+- Register both S3 and S4 plot methods for Fourier, B-spline and numeric basis series so that calls through `graphics::plot()` also work.
+
+### **Interface Improvements**
+
+- Improved input validation for the some arguments in several functions by using `match.arg()`.
+- Basis-count arguments in `FPC_basis_expansion()`, `fourier_basis_expansion()`, and `bspline_basis_expansion()` no longer require explicit `integer` inputs; values are automatically converted to integers.
+- Convert `df` to an integer in the `bspline_basis()` constructor.
+- Use base R `missing()` instead of `methods::hasArg()` to check omitted arguments.
+- Define `basis2fun()` explicitly as an S4 generic and register S3 methods for `fc.beta()`, including dispatch for subclasses of `fcRegression` and `fcQR`.
+- Declare S4 class dependencies with roxygen2 `@include` tags so that class definitions load before their methods.
+
+### **Documentation**
+
+- Fixed documentation errors and improved clarity.
+- Clarified SIMEX coefficient return types and `basis.order` for Fourier, B-spline, and FPC bases, including per-covariate values and automatic defaults where applicable.
+
 ## **Version 0.2.1**
 
 **Maintainer:** Heyang Ji  

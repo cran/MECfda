@@ -1,5 +1,9 @@
 #' @method plot bspline_series
+#' @rdname plot-bspline_series-method
 #' @title Plot b-splines basis summation series.
+#' @description S3 and S4 methods for plotting a B-spline basis summation series.
+#' Both \code{plot(x)} and \code{graphics::plot(x)} use the same implementation.
+#' @include classDefintions.R
 #'
 #' @param x A \code{\link{bspline_series}} object.
 #' @param y Ignored. Present for consistency with the generic \code{plot()} function.
@@ -21,35 +25,21 @@
 #' )
 #' plot(bss)
 
-setMethod("plot",
-          signature(x="bspline_series"),
-          function(x,...){
+plot.bspline_series <- function(x, y, ...) {
+  t <- x@bspline_basis@Boundary.knots[1] +
+    diff(x@bspline_basis@Boundary.knots) * (0:1000 / 1000)
+  y <- bsplineSeries2fun(x, t)
+  defaults <- list(
+    x = t,
+    y = y,
+    xlab = "Domain",
+    ylab = "Series value",
+    main = "B-splines Series"
+  )
+  final_args <- utils::modifyList(defaults, list(...))
+  do.call(plot, final_args)
+}
 
-            t = x@bspline_basis@Boundary.knots[1] + diff(x@bspline_basis@Boundary.knots)*(0:1000/1000)
-            y = bsplineSeries2fun(x,t)
-
-            defaults <- list(
-              x    = t,
-              y    = y,
-              xlab = "Domain",
-              ylab = "Series value",
-              main = "B-splines Series"
-            )
-            user_args <- list(...)
-
-            final_args <- utils::modifyList(defaults, user_args)
-
-            do.call(plot, final_args)
-
-            # plot(x = t, y = bsplineSeries2fun(x,t),
-            #      xlab = "Domain",
-            #      ylab = "Series value",
-            #      main = "B-splines Series",...)
-          })
-# plot.bspline_series = function(x){
-#   t = x@bspline_basis@Boundary.knots[1] + diff(x@bspline_basis@Boundary.knots)*(0:1000/1000)
-#   plot(x = t, y = bsplineSeries2fun(x,t),
-#        xlab = "x",
-#        ylab = "Series value",
-#        main = "Curve of the B-splines Series within a period")
-# }
+#' @rdname plot-bspline_series-method
+#' @export
+setMethod("plot", signature(x = "bspline_series"), plot.bspline_series)

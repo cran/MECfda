@@ -1,5 +1,9 @@
 #' @method plot numericBasis_series
+#' @rdname plot-numericBasis_series-method
 #' @title Plot numeric basis function summation series.
+#' @description S3 and S4 methods for plotting a numeric basis summation series.
+#' Both \code{plot(x)} and \code{graphics::plot(x)} use the same implementation.
+#' @include classDefintions.R
 #'
 #' @param x A \code{\link{numericBasis_series}} object.
 #' @param y Ignored. Present for consistency with the generic \code{plot()} function.
@@ -21,36 +25,20 @@
 #' ns = numericBasis_series(coef = c(0.8,1.2,1.6),numeric_basis = nb)
 #' plot(ns)
 
-setMethod("plot",
-          signature(x="numericBasis_series"),
-          function(x,...){
+plot.numericBasis_series <- function(x, y, ...) {
+  t <- x@numeric_basis@t_0 + x@numeric_basis@period * (0:1000 / 1000)
+  y <- numericBasisSeries2fun(x, t)
+  defaults <- list(
+    x = t,
+    y = y,
+    xlab = "Domain",
+    ylab = "Series value",
+    main = "Numeric Basis Function Series"
+  )
+  final_args <- utils::modifyList(defaults, list(...))
+  do.call(plot, final_args)
+}
 
-            t = x@numeric_basis@t_0 + x@numeric_basis@period*(0:1000/1000)
-            y = numericBasisSeries2fun(x,t)
-
-            defaults <- list(
-              x    = t,
-              y    = y,
-              xlab = "Domain",
-              ylab = "Series value",
-              main = "Numeric Basis Function Series"
-            )
-            user_args <- list(...)
-
-            final_args <- utils::modifyList(defaults, user_args)
-
-            do.call(plot, final_args)
-
-            # t = x@numeric_basis@t_0 + x@numeric_basis@period*(0:1000/1000)
-            # plot(x = t, y = numericBasisSeries2fun(x,t),
-            #      xlab = "Domain",
-            #      ylab = "Series value",
-            #      main = "Numeric Basis Function Series",...)
-          })
-# plot.numericBasis_series = function(x){
-#   t = x@numeric_basis@t_0 + x@numeric_basis@period*(0:1000/1000)
-#   plot(x = t, y = numericBasisSeries2fun(x,t),
-#        xlab = "Domain",
-#        ylab = "Series value",
-#        main = "Numeric Basis Function Series")
-# }
+#' @rdname plot-numericBasis_series-method
+#' @export
+setMethod("plot", signature(x = "numericBasis_series"), plot.numericBasis_series)

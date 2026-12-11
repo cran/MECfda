@@ -1,7 +1,7 @@
 Package: MECfda
 Type: Package
 Title: Scalar-on-Function Regression with Measurement Error Correction
-Version: 0.2.1
+Version: 0.3.0
 Authors@R: c(
     person(given = "Heyang",   family = "Ji",                role = c("aut","cre","ctb","dtc"), email = "jihx1015@outlook.com", comment = c(ORCID = "0009-0001-7494-7227")),
     person(given = "Ufuk",     family = "Beyaztas",          role = c("aut","ctb","rev"), email = "ufuk.beyaztas@marmara.edu.tr", comment = c(ORCID = "0000-0002-5208-4950")),
@@ -32,8 +32,29 @@ Imports: stats, utils, lme4, quantreg, splines, dplyr, MASS, Matrix,
         pracma
 Suggests: knitr, rmarkdown
 VignetteBuilder: knitr
+Collate: 'Corrected_loss.R' 'functional_variable.R' 'classDefintions.R'
+        'FPC_basis_expansion.R' 'FourierSeries2fun.R' 'L_AIC.R'
+        'L_BIC.R' 'ME.fcLR_IV.R' 'ME.fcQR_CLS.R' 'ME.fcQR_IV.SIMEX.R'
+        'ME.fcRegression_MEM.R' 'MECfda.data.sim.0.0.R'
+        'MECfda.data.sim.0.1.R' 'MECfda.data.sim.0.2.R'
+        'MECfda.data.sim.0.3.R' 'MECfda.data.sim.1.0.R'
+        'MECfda.data.sim.1.1.R' 'MECfda.data.sim.1.2.R'
+        'MECfda.data.sim.1.3.R' 'MECfda_simDataGen_ME.R'
+        'MECfda_simDataGen_fcReg.R' 'MEM_X_hat.R' 'MP_MEM.R' 'M_fun.R'
+        'Multiple_grid_corrected.R' 'Tunning_selection_corrected.R'
+        'UP_MEM.R' 'basis2fun.R' 'bsplineSeries2fun.R'
+        'bspline_basis_expansion.R' 'dim.functional_variable.R'
+        'extractCoef.R' 'fc.beta.R' 'fcQR.R' 'fcRegression.R'
+        'first_derivative.R' 'fourier_basis_expansion.R' 'gauss_quad.R'
+        'initialize.Fourier_series.R' 'initialize.bspline_basis.R'
+        'initialize.functional_variable.R' 'initialize.numeric_basis.R'
+        'inte_part.R' 'integrate_func1.R' 'integrate_func2.R'
+        'numericBasisSeries2fun.R' 'numeric_basis_expansion.R'
+        'plot.Fourier_series.R' 'plot.bspline_series.R'
+        'plot.numeric_series.R' 'predict.fcQR.R'
+        'predict.fcRegression.R' 'second_derivative.R' 'utils-pipe.R'
 NeedsCompilation: no
-Packaged: 2025-06-30 07:14:05 UTC; jihx1
+Packaged: 2026-12-11 23:17:17 UTC; jihx1
 Author: Heyang Ji [aut, cre, ctb, dtc] (ORCID:
     <https://orcid.org/0009-0001-7494-7227>),
   Ufuk Beyaztas [aut, ctb, rev] (ORCID:
@@ -48,4 +69,4 @@ Author: Heyang Ji [aut, cre, ctb, dtc] (ORCID:
   Carmen Tekwe [aut, ths] (ORCID:
     <https://orcid.org/0000-0002-1857-2416>)
 Repository: CRAN
-Date/Publication: 2025-06-30 07:30:02 UTC
+Date/Publication: 2026-12-11 23:42:05 UTC

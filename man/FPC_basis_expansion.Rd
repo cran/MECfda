@@ -11,8 +11,9 @@ FPC_basis_expansion(object, npc)
 }
 \arguments{
 \item{object}{a \code{\link{functional_variable}} class object.
-The minimum and maximum of the slot \code{t_points} should be respectively
-equal to the slot \code{t_0} and slot \code{t_0} plus slot \code{period}.}
+Measurement points must lie within \eqn{[t_0,t_0+T]}.
+The FPC basis is estimated at the supplied measurement points;
+observations at the domain endpoints are not required.}
 
 \item{npc}{The number of functional principal components. See \code{npc} in \code{\link[refund]{fpca.sc}}.}
 }
@@ -20,6 +21,7 @@ equal to the slot \code{t_0} and slot \code{t_0} plus slot \code{period}.}
 Returns a numeric matrix, \eqn{(b_{ik})_{n\times p}},
 with an extra attribute \code{numeric_basis}, which represents the FPC basis.
 The attribute \code{numeric_basis} is a \code{numeric_basis} object. See \code{\link{numeric_basis}}.
+Its time domain and observation grid are inherited from \code{object}.
 The slot \code{basis_function} is also a numeric matrix, denoted as \eqn{(\zeta_{jk})_{m\times p}}
 \deqn{b_{ik} = \int_\Omega f(t)\xi_k(t) dt}
 \deqn{\zeta_{jk} = \xi_k(t_j)}
@@ -51,7 +53,7 @@ a functional principal component (FPC) basis for \eqn{L^2(\Omega)}.
 n<-50; ti<-seq(0,1,length.out=101)
 X<-t(sin(2*pi*ti)\%*\%t(rnorm(n,0,1)))
 object = functional_variable(X = X, t_0 = 0, period = 1, t_points = ti)
-a = FPC_basis_expansion(object,3L)
+a = FPC_basis_expansion(object,3)
 dim(a)
 }
 \author{

@@ -20,7 +20,7 @@ The format is
 
 \item{\code{period}}{length of the domain (time period), \eqn{T}. Default is 1.}
 
-\item{\code{t_points}}{sequence of the measurement points, \eqn{(t_1,\dots,t_m)}. Default is \eqn{t_k = t_0 + \frac{(2k-1)T}{2(m+1)}}.}
+\item{\code{t_points}}{sequence of the measurement points, \eqn{(t_1,\dots,t_m)}. Default is the midpoint grid \eqn{t_k = t_0 + \frac{(2k-1)T}{2m}}, which excludes the domain endpoints.}
 }}
 
 \examples{

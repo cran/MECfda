@@ -6,6 +6,7 @@
 #'
 #' @return A numeric atomic vector
 #' @export
+#' @include classDefintions.R
 #' @author Heyang Ji
 #' @importFrom pracma interp1
 #'
