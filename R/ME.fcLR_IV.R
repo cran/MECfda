@@ -21,7 +21,7 @@
 #' Default is \code{FALSE}.
 #'
 #' @return Returns a ME.fcLR_IV class object. It is a list that contains the following elements.
-#'    \item{beta_tW}{Parameter estimates.}
+#'    \item{beta_tW}{IV coefficient curve computed from standardized response and projection scores.}
 #'    \item{CI}{Confidence interval, returnd only when CI.bootstrap is TRUE. }
 #' @export
 #' @examples
@@ -44,7 +44,7 @@ ME.fcLR_IV = function(data.Y, data.W, data.M,
   M = as.matrix(data.M)
 
 
-  n <- length(data.Y)
+  n <- nrow(data.Y)
   t <- ncol(data.W)
 
   k = ceiling(n^{1/5})+2
@@ -85,11 +85,8 @@ ME.fcLR_IV = function(data.Y, data.W, data.M,
   beta_tW <- crossprod(t(bs2),c_hatW)
 
 
-  b3  <- seq(0, 1, length.out = t)
-  bs3 <- bs(b3, df=k, intercept=TRUE)
-  beta_tW <- crossprod(t(bs3),c_hatW)
 
-  ret = list(beta_tW = beta_tW)
+  ret = list(beta_tW = beta_t)
 
 
   if(CI.bootstrap){

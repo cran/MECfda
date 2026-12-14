@@ -1,6 +1,16 @@
 
 # **Changelog**
 
+## **Version 0.3.1**
+
+**Maintainer:** Heyang Ji
+
+**Previous Version:** 0.3.0
+
+### **Bug Fix**
+
+- Fixed issues affecting estimation in `ME.fcLR_IV()`.
+
 ## **Version 0.3.0**
 
 **Maintainer:** Heyang Ji  

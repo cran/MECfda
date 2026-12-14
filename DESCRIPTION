@@ -1,7 +1,7 @@
 Package: MECfda
 Type: Package
 Title: Scalar-on-Function Regression with Measurement Error Correction
-Version: 0.3.0
+Version: 0.3.1
 Authors@R: c(
     person(given = "Heyang",   family = "Ji",                role = c("aut","cre","ctb","dtc"), email = "jihx1015@outlook.com", comment = c(ORCID = "0009-0001-7494-7227")),
     person(given = "Ufuk",     family = "Beyaztas",          role = c("aut","ctb","rev"), email = "ufuk.beyaztas@marmara.edu.tr", comment = c(ORCID = "0000-0002-5208-4950")),
@@ -54,7 +54,7 @@ Collate: 'Corrected_loss.R' 'functional_variable.R' 'classDefintions.R'
         'plot.numeric_series.R' 'predict.fcQR.R'
         'predict.fcRegression.R' 'second_derivative.R' 'utils-pipe.R'
 NeedsCompilation: no
-Packaged: 2026-12-11 23:17:17 UTC; jihx1
+Packaged: 2026-12-14 06:37:54 UTC; jihx1
 Author: Heyang Ji [aut, cre, ctb, dtc] (ORCID:
     <https://orcid.org/0009-0001-7494-7227>),
   Ufuk Beyaztas [aut, ctb, rev] (ORCID:
@@ -69,4 +69,4 @@ Author: Heyang Ji [aut, cre, ctb, dtc] (ORCID:
   Carmen Tekwe [aut, ths] (ORCID:
     <https://orcid.org/0000-0002-1857-2416>)
 Repository: CRAN
-Date/Publication: 2026-12-11 23:42:05 UTC
+Date/Publication: 2026-12-14 14:00:02 UTC

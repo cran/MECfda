@@ -36,7 +36,7 @@ Default is \code{FALSE}.}
 }
 \value{
 Returns a ME.fcLR_IV class object. It is a list that contains the following elements.
-   \item{beta_tW}{Parameter estimates.}
+   \item{beta_tW}{IV coefficient curve computed from standardized response and projection scores.}
    \item{CI}{Confidence interval, returnd only when CI.bootstrap is TRUE. }
 }
 \description{
